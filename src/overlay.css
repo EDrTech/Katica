@@ -1,0 +1,379 @@
+/* Katica overlay styles. Scoped via #katica-root to avoid colliding with
+   the host app's Bootstrap 5 / Material styles. The control strip sits
+   as a rounded "frosted glass" box inside the host's dark-blue top
+   banner (position:fixed so it never depends on the host's DOM). */
+
+#katica-root {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: stretch;
+  pointer-events: none;
+  z-index: 2147483646;
+}
+#katica-root > * { pointer-events: auto; }
+
+/* Shared "frosted" bar — every katica control box in the banner. */
+.katica-bar {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0, 20, 30, 0.28);
+}
+
+#katica-search {
+  width: 190px;
+  padding: 6px 10px;
+  font: 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #17191e;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+#katica-search::placeholder { color: #5c6b73; }
+#katica-search:focus {
+  outline: 2px solid #ffd400;
+  outline-offset: 0;
+  background: #fff;
+}
+
+#katica-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: stretch;
+}
+
+#katica-btn {
+  flex: 1 1 auto;
+  padding: 6px 12px;
+  font: 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #00334c;
+  background: #ffd400;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, filter 0.15s ease;
+}
+#katica-btn:hover { filter: brightness(1.06); }
+#katica-btn:disabled { opacity: 0.6; cursor: progress; }
+#katica-btn.katica-btn--active {
+  background: #2e7d32;
+  color: #fff;
+}
+
+#katica-clear,
+#katica-toggle,
+#katica-redraw {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+  color: #f2f6f8;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+#katica-clear:hover,
+#katica-toggle:hover,
+#katica-redraw:hover { background: rgba(255, 255, 255, 0.24); }
+
+/* Session-total scanned area — its own bar, left of the owners bar. */
+#katica-stat {
+  font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: #f2f6f8;
+  white-space: nowrap;
+}
+
+/* Version tag at the right edge of the main bar. */
+#katica-ver {
+  font: 10px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: rgba(242, 246, 248, 0.55);
+  white-space: nowrap;
+  padding-left: 2px;
+  user-select: none;
+}
+
+/* Owners ranking — a bar in the banner; the ranking list drops down
+   from it as a white card when expanded. */
+#katica-owners-panel {
+  position: relative;
+}
+/* Same type size as the Pregledano bar so the banner reads as one system. */
+.katica-op-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: #f2f6f8;
+  white-space: nowrap;
+}
+.katica-op-seg {
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.katica-op-seg button {
+  font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 3px 8px;
+  border: 0;
+  background: transparent;
+  color: #f2f6f8;
+  cursor: pointer;
+}
+.katica-op-seg button.katica-op-seg--on {
+  background: #ffd400;
+  color: #00334c;
+  font-weight: 700;
+}
+.katica-op-collapse {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: rgba(242, 246, 248, 0.8);
+  font: 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.katica-op-collapse:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+/* Compact header summary — visible only while collapsed. */
+.katica-op-summary {
+  display: none;
+  color: rgba(242, 246, 248, 0.8);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.katica-op--collapsed .katica-op-seg { display: none; }
+.katica-op--collapsed .katica-op-summary { display: inline; }
+.katica-op--collapsed .katica-op-drop { display: none; }
+
+/* The dropdown card with the ranking list + footer. */
+.katica-op-drop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 290px;
+  background: rgba(252, 252, 253, 0.98);
+  border: 1px solid rgba(0, 51, 76, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 20, 30, 0.28);
+  color: #17191e;
+  font: 12px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* "…i još X — prikaži sve": reveals the full scrollable list. */
+.katica-op-more {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  color: #00334c;
+  font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.katica-op-more:hover { background: rgba(0, 51, 76, 0.06); }
+.katica-op-foot {
+  padding: 6px 8px;
+  border-top: 1px solid rgba(0, 51, 76, 0.15);
+  color: #5c6b73;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.katica-op-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.katica-op-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.katica-op-row:hover { background: rgba(0, 51, 76, 0.06); }
+.katica-op-row input { margin: 0; flex: 0 0 auto; cursor: pointer; }
+.katica-op-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.katica-op-stats {
+  flex: 0 0 auto;
+  color: #6c757d;
+  font-size: 11px;
+}
+.katica-op-x {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #9aa5ad;
+  font: 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 1px 3px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.katica-op-x:hover { color: #c62828; background: rgba(198, 40, 40, 0.08); }
+.katica-op-exhead {
+  padding: 5px 8px 2px;
+  border-top: 1px solid rgba(0, 51, 76, 0.15);
+  margin-top: 4px;
+  color: #6c757d;
+  font-size: 11px;
+  font-weight: 600;
+}
+.katica-op-row--ex .katica-op-name {
+  color: #8a949c;
+  text-decoration: line-through;
+}
+.katica-op-row--ex .katica-op-x { color: #2e7d32; }
+.katica-op-row--ex .katica-op-x:hover { color: #1b5e20; background: rgba(46, 125, 50, 0.1); }
+.katica-op-empty {
+  padding: 8px;
+  color: #6c757d;
+  font-style: italic;
+}
+
+#katica-outlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99998; /* just under the label layer */
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  /* The page-world frame mirror applies a matrix() to this layer in
+     lockstep with #katica-labels; the matrix maths assume a top-left
+     origin (SVG would otherwise default to its centre). */
+  transform-origin: 0 0;
+  will-change: transform;
+}
+#katica-outlines polygon {
+  fill: rgba(255, 212, 0, 0.18);
+  stroke: #ff8c00;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Mounted inside .ol-viewport so the viewport's overflow:hidden clips
+   anything that would otherwise paint over the app's header/sidebar. */
+#katica-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.katica-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 6px;
+  font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #17191e;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 51, 76, 0.4);
+  border-radius: 3px;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  /* Labels are fully pointer-TRANSPARENT: every real click and drag
+     targets the map canvas natively, so the app's parcel side panel and
+     OL's gestures behave exactly as without the extension. Hover
+     feedback comes from content.js's hit-test (elementFromPoint during a
+     momentary .katica-labels--hittest flip) + the #katica-tip card. */
+  pointer-events: none;
+  user-select: none;
+  /* Glide to new positions (zoom / pan-settle repaints) instead of
+     snapping, so the reposition reads as smooth. Suppressed on first
+     placement (see placeLabel) so labels don't fly in from the origin,
+     and irrelevant during a live drag (that moves the whole layer). */
+  transition: transform 0.1s ease-out;
+}
+/* While the compositor frame hook drives positioning (the layer gets a
+   per-frame mirror matrix and periodic exact re-anchors), per-label
+   transitions must be OFF: a re-anchor swaps the layer matrix and the
+   label transforms in the same frame, and letting the label half animate
+   would make it wobble away from its parcel mid-glide. */
+#katica-labels.katica-labels--live .katica-label {
+  transition: none;
+}
+/* Momentary hit-test flip — lets elementFromPoint see the labels without
+   ever routing real events to them. */
+#katica-labels.katica-labels--hittest .katica-label {
+  pointer-events: auto;
+}
+/* Labels tile densely and overlap in built-up areas. The hovered one
+   (class applied by the hit-test) lifts above its neighbours so it — and
+   its tooltip — are readable without panning things out of the way. */
+.katica-label--hover {
+  z-index: 100000;
+  border-color: #00334c;
+  box-shadow: 0 0 0 2px rgba(0, 51, 76, 0.25), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+/* Cursor-following tooltip (replaces the native title, which never fires
+   on pointer-transparent elements). */
+#katica-tip {
+  position: fixed;
+  display: none;
+  z-index: 2147483647;
+  max-width: 320px;
+  padding: 6px 9px;
+  background: rgba(23, 25, 30, 0.92);
+  color: #fcfcfd;
+  font: 11px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  white-space: pre-line;
+}
+.katica-label--muted {
+  color: #6c757d;
+  background: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+.katica-label--match {
+  color: #1c1c1c;
+  background: #ffd400;
+  border-color: #ff8c00;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+/* Ticked owner in the owners panel — the per-owner colour arrives as
+   inline background/border-color set by applyHighlightToLabel. */
+.katica-label--owner {
+  font-weight: 700;
+}
+/* Per-owner outline colours are inline too; keep the shared geometry
+   styling from the base polygon rule. */
+#katica-outlines polygon.katica-outline--owner {
+  stroke-width: 2;
+}

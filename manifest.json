@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Katica — zna čija je to zemlja",
+  "version": "0.14.1",
+  "description": "Overlays the registered owner ('upisane osobe') on visible cadastral parcels at oss.uredjenazemlja.hr/map, by driving the same click sequence a user would.",
+  "content_scripts": [
+    {
+      "matches": ["https://oss.uredjenazemlja.hr/*"],
+      "js": ["src/content.js"],
+      "css": ["src/overlay.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/page.js"],
+      "matches": ["https://oss.uredjenazemlja.hr/*"]
+    }
+  ]
+}
